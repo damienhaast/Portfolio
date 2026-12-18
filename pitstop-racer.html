@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitstop Racer — Damiën Haast</title>
+  <link rel="icon" type="image/svg+xml" href="svg/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/pitstop-racer.css?v=2" />
+  <link rel="stylesheet" href="assets/css/transitions.css" />
+  <!-- Page access is handled externally to keep this document markup-only. -->
+  <script src="assets/js/page-access.js" defer></script>
+</head>
+<body data-page="project">
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div id="fade-overlay" aria-hidden="true"></div>
+  <img class="gradient-bg" src="images/gradient.png" alt="" />
+  <div class="progress-rail" aria-hidden="true"></div>
+
+  <a class="back-link" id="back-link" href="index.html#projects" aria-label="Terug naar portfolio">
+    <img class="back-link__icon" src="svg/arrow-left.svg" alt="arrow" />
+    <span class="back-link__text">ga terug</span>
+  </a>
+
+  <section class="section section--hero">
+    <img class="rocks" src="images/rocks.png" alt="" />
+    <main>
+      <div class="badge">
+        <span class="badge__dot" aria-hidden="true"></span>
+        <span class="badge__text">CASE STUDY - UNITY GAME</span>
+      </div>
+      <h1 class="page-title">Pitstop Racer</h1>
+      <p class="page-desc">Pitstop Racer is een VR-experience voor de Meta Quest 3 waarin spelers de druk van een Formule 1-pitstop ervaren. Door fysieke hardware te combineren met VR-gameplay strijden spelers tegen de klok voor de snelste bandenwissel.</p>
+    </main>
+
+    <div class="project-info">
+      <div class="project-info__col">
+        <p class="project-info__label">Jaar</p>
+        <p class="project-info__value">2026</p>
+      </div>
+      <div class="project-info__col">
+        <p class="project-info__label">Tools</p>
+        <div class="project-info__tools">
+          <span class="tool-pill">
+            <img class="tool-pill__icon" src="svg/unity.svg" alt="" />
+            <span class="tool-pill__text">Unity</span>
+          </span>
+          <span class="tool-pill">
+            <img class="tool-pill__icon" src="svg/blender.svg" alt="" />
+            <span class="tool-pill__text">Blender</span>
+          </span>
+        </div>
+      </div>
+      <div class="project-info__col">
+        <p class="project-info__label">Rol</p>
+        <p class="project-info__value">designer en developer</p>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <svg class="scroll-indicator__mouse" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="22" height="34" rx="11" stroke="currentColor" stroke-width="2"/>
+        <rect class="scroll-indicator__wheel" x="9" y="6" width="6" height="8" rx="3" fill="currentColor"/>
+      </svg>
+      <span class="scroll-indicator__text">scroll down</span>
+    </div>
+  </section>
+
+  <section class="section section--video">
+    <div class="project-video" aria-label="Pitstop Racer video">
+      <div class="project-video__frame">
+        <iframe class="project-video__media" src="https://player.vimeo.com/video/1233337534?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="pitstop-racer"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--idea">
+    <div class="idea">
+      <div class="idea__heading">
+        <p class="idea__eyebrow">HET IDEE</p>
+        <h2 class="idea__title">Hoe laat je iemand voelen hoe snel een pitstop écht is?</h2>
+      </div>
+      <div class="idea__body">
+        <p>Toen de opdracht voorbijkwam om AR/VR te combineren met fysieke hardware, viel alles op z'n plek. Vanuit mijn passie voor autosport wilde ik de intense dynamiek van een pitstop tot leven wekken. De ambitie was een realistische simulator, maar dan wel één die in AR zo simpel en helder is opgezet dat je hem direct snapt zodra je de ervaring instapt.</p>
+        <p></p>
+        <p>Een ESP32-microcontroller vormt het hart van de fysieke tijdmeting en brengt de spanning van de klok naar de echte wereld. De combinatie van realistische AR-elementen en fysieke hardware zorgt voor het perfecte ritme: binnen tien seconden snap je wat er op het spel staat, en vervolgens probeer je nog honderd keer die ene perfecte, foutloze wissel neer te zetten.</p>
+      </div>
+    </div>
+
+    <div class="project-marquee" aria-hidden="true">
+      <div class="project-marquee__track">
+        <span>3D Modelling</span><span class="project-marquee__star">✦</span>
+        <span>VR Interactie</span><span class="project-marquee__star">✦</span>
+        <span>Storytelling &amp; Drama</span><span class="project-marquee__star">✦</span>
+        <span>User Guidance &amp; Feedback</span><span class="project-marquee__star">✦</span>
+        <span>Hardware &amp; Scoreboard</span><span class="project-marquee__star">✦</span>
+        <span>3D Modelling</span><span class="project-marquee__star">✦</span>
+        <span>VR Interactie</span><span class="project-marquee__star">✦</span>
+        <span>Storytelling &amp; Drama</span><span class="project-marquee__star">✦</span>
+        <span>User Guidance &amp; Feedback</span><span class="project-marquee__star">✦</span>
+        <span>Hardware &amp; Scoreboard</span><span class="project-marquee__star">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--proces">
+    <div class="project-proces">
+      <div class="project-proces__inner">
+        <!-- Sticky tracker -->
+        <aside class="proces-track" aria-hidden="true">
+          <span class="proces-track__label">Proces</span>
+          <ul class="proces-track__list">
+            <li class="proces-track__item is-active" data-phase="phase-1"><span class="proces-track__dot"></span>3D Modelling</li>
+            <li class="proces-track__item" data-phase="phase-2"><span class="proces-track__dot"></span>VR Interactie</li>
+            <li class="proces-track__item" data-phase="phase-3"><span class="proces-track__dot"></span>Storytelling &amp; Drama</li>
+            <li class="proces-track__item" data-phase="phase-4"><span class="proces-track__dot"></span>User Guidance &amp; Feedback</li>
+            <li class="proces-track__item" data-phase="phase-5"><span class="proces-track__dot"></span>Hardware &amp; Scoreboard</li>
+          </ul>
+        </aside>
+
+        <!-- Scrolling steps -->
+        <div class="proces-steps">
+          <div class="proces-step" id="phase-1">
+            <span class="proces-step__index">01</span>
+            <h3 class="proces-step__title">3D Modelling</h3>
+            <p class="proces-step__text">In Blender heb ik het 3D-model van de Mercedes Formule 1-auto gedetailleerd opgebouwd. Het model is volledig geoptimaliseerd voor VR, zodat de auto realistisch oogt en soepel draait in de engine.</p>
+            <div class="proces-step__visual">
+              <img class="mercedes-model" src="images/pitstop-racer/mercedes.png" alt="Mercedes Formule 1-auto" />
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-2">
+            <span class="proces-step__index">02</span>
+            <h3 class="proces-step__title">VR Interactie</h3>
+            <p class="proces-step__text">In Unity heb ik de interacties en physics fijn afgestemd. Het oppakken, positioneren en vastzetten van het wiel is zo geprogrammeerd dat het verwisselen van een band direct en realistisch aanvoelt.</p>
+            <div class="proces-step__visual">
+              <img class="mercedes-model" src="images/pitstop-racer/interactie.png" alt="VR-interactie in Unity" />
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-3">
+            <span class="proces-step__index">03</span>
+            <h3 class="proces-step__title">Storytelling &amp; Drama</h3>
+            <p class="proces-step__text">Om de spanning te verhogen, heb ik een cinematisch fragment uit de F1-film in de ervaring geïntegreerd. Dit zet de speler direct op scherp voordat de hectische pitstop begint.</p>
+            <div class="proces-step__visual">
+              <img class="mercedes-model" src="images/pitstop-racer/movie.png" alt="Cinematisch fragment uit de F1-film" />
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-4">
+            <span class="proces-step__index">04</span>
+            <h3 class="proces-step__title">User Guidance &amp; Feedback</h3>
+            <p class="proces-step__text">Om de speler moeiteloos door het proces te leiden, zorgde ik voor duidelijke visuele instructies, stappenplannen en directe bevestiging bij elke geslaagde actie.</p>
+            <div class="proces-step__visual">
+              <img class="mercedes-model" src="images/pitstop-racer/feedback.png" alt="Visuele feedback in de VR-experience" />
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-5">
+            <span class="proces-step__index">05</span>
+            <h3 class="proces-step__title">Hardware &amp; Scoreboard</h3>
+            <p class="proces-step__text">Via een mobiele hotspot koppelde ik een ESP32 aan de Quest 3. Een extern display met 4 LED&rsquo;s toont live de processtappen en de pitstoptijd, zodat omstanders meekijken en tijden op het scoreboard verschijnen.</p>
+            <div class="proces-step__visual proces-step__visual--timers">
+              <img class="mercedes-model" src="images/pitstop-racer/timer.jpg" alt="Externe timer met LED-scoreboard" />
+              <img class="mercedes-model" src="images/pitstop-racer/timer-2.jpg" alt="Externe timer met LED-scoreboard" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- External libraries -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script src="assets/js/pitstop-racer.js"></script>
+  <script type="module" src="assets/js/page-transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,1284 @@
+/* =========================================================
+   FONTS
+   ========================================================= */
+
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../../fonts/PPEditorialNew-Regular-BF644b214ff145f.otf') format('opentype'),
+    local('PP Editorial New'), local('PPEditorialNew');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../../fonts/PPEditorialNew-UltralightItalic-BF644b214ff1e9b.otf') format('opentype'),
+    local('PP Editorial New Ultralight Italic'), local('PPEditorialNew-UltralightItalic');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* =========================================================
+   BASE & RESET
+   ========================================================= */
+
+html {
+  scroll-behavior: auto;
+  background: #000;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  overflow-x: hidden;
+  font-family: 'PP Editorial New', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --composition-width: 100vw;
+  --composition-height: 100vh;
+}
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: #FF4400;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #FF4400;
+  color: #ffffff;
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.section {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+.section--panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-80 {
+  width: 80vw;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+@media (min-width: 769px) {
+  :root {
+    --composition-width: min(100vw, 177.7778vh);
+    --composition-height: min(100vh, 56.25vw);
+  }
+
+  .content-80,
+  .about-me-panel,
+  .expertise-container,
+  .contact-container {
+    width: min(80vw, 142.222vh, 1400px);
+  }
+
+  .about-me-panel {
+    width: min(76vw, 1360px);
+    justify-content: center;
+  }
+
+  .about-me-content {
+    flex: 0 1 34vw;
+    max-width: 34vw;
+  }
+
+  :root {
+    --card-gap: 3.125vw;
+    --card-padding: 0.35vw;
+    --card-icon-size: 1.45vw;
+    --card-title-size: 1.05vw;
+    --card-text-size: 0.5vw;
+    --card-content-top: 3.2vw;
+  }
+
+  .expertise-grid {
+    width: 70vw;
+    grid-template-columns: repeat(5, 11.5vw);
+    gap: var(--card-gap);
+    justify-content: start;
+  }
+
+  .hero {
+    min-height: var(--composition-height);
+  }
+
+  .section {
+    min-height: var(--composition-height);
+  }
+
+  .section--panel {
+    min-height: var(--composition-height);
+  }
+
+  .welcome-text {
+    font-size: min(15vw, 8.5vh);
+    margin-top: -14vh;
+  }
+
+  .about-me-image {
+    width: min(40vw, 68vh, 640px);
+  }
+
+  .jesko-bg,
+  .jesko,
+  .jesko-rocks,
+  .jesko-footer {
+    width: var(--composition-width);
+  }
+}
+
+@media (min-width: 769px) and (min-aspect-ratio: 16 / 9) {
+  .jesko-bg,
+  .jesko,
+  .jesko-rocks,
+  .jesko-footer {
+    left: calc((100vw - 177.7778vh) / 2);
+  }
+}
+
+.welcome-text {
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 18vw;
+  font-weight: 200;
+  font-style: italic;
+  color: #ffffff;
+  margin: -14vh 0 0 0;
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 15;
+  padding-left: 0.06em;
+}
+
+.welcome-text__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.5vw;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1em;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.65vw;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scroll-indicator.is-visible {
+  opacity: 1;
+}
+
+.scroll-indicator__mouse {
+  width: 1.3vw;
+  height: auto;
+}
+
+.scroll-indicator__wheel {
+  animation: scrollWheel 1.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   ABOUT ME
+   ========================================================= */
+
+.about-me-panel {
+  display: flex;
+  align-items: center;
+  gap: 3.2vw;
+  width: 80vw;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+
+.about-me-image {
+  flex: 0 0 auto;
+  width: 24vw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.25vw;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.about-me-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  display: block;
+}
+
+.about-me-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vw;
+  min-width: 0;
+}
+
+.about-me-title {
+  margin: 0;
+  font-size: 6.3vw;
+}
+
+.about-me-text {
+  color: #D0D0D0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.72vw;
+  font-weight: 200;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.about-me-text p {
+  margin: 0 0 1em 0;
+}
+
+.about-me-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-me-title__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+/* =========================================================
+   EXPERTISE
+   ========================================================= */
+
+:root {
+  --card-height: 12vw;
+  --card-gap: 1.4vw;
+  --card-padding: 0.58vw;
+  --card-icon-size: 2.1vw;
+  --card-title-size: 1.5vw;
+  --card-text-size: 0.64vw;
+  --card-content-top: 4.3vw;
+}
+
+.expertise-container {
+  width: 80vw;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.section-title.expertise-title {
+  width: 100%;
+  text-align: left;
+  margin-top: 3.5vw;
+  font-size: 6.3vw;
+}
+
+.expertise-title__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--card-gap);
+  margin-top: 2vw;
+  width: 100%;
+}
+
+.expertise-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 350 / 400;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.expertise-card__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1vw;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.expertise-card__icon {
+  position: absolute;
+  left: var(--card-padding);
+  top: var(--card-padding);
+  width: var(--card-icon-size);
+  height: var(--card-icon-size);
+}
+
+.expertise-card__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.expertise-card__content {
+  position: absolute;
+  left: var(--card-padding);
+  top: var(--card-content-top);
+  width: calc(100% - 2 * var(--card-padding));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vw;
+}
+
+.expertise-card__title {
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--card-title-size);
+  font-weight: 200;
+  font-style: italic;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+}
+
+.expertise-card__divider {
+  width: 100%;
+  height: 0;
+  position: relative;
+}
+
+.expertise-card__divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 85%;
+  height: 2px;
+  background: #FF4400;
+}
+
+.expertise-card__text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--card-text-size);
+  font-weight: 200;
+  color: #D0D0D0;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  margin: 0.2vw 0 0;
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .expertise-grid {
+    grid-template-columns: repeat(5, 11.5vw);
+    gap: var(--card-gap);
+    width: 70vw;
+    justify-content: start;
+  }
+
+  :root {
+    --card-gap: 3.125vw;
+    --card-padding: 0.5vw;
+    --card-icon-size: 2.2vw;
+    --card-title-size: 1.35vw;
+    --card-text-size: 0.6vw;
+    --card-content-top: 3.8vw;
+  }
+
+  .expertise-card {
+    aspect-ratio: 350 / 420;
+  }
+}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+
+.projects-swiper {
+  width: 100%;
+  padding: 24px 0 64px;
+  overflow: visible;
+}
+
+/* ── Card shell ── */
+.project-card {
+  width: 30vw;
+  height: 25vw;
+  border-radius: 1.5vw;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  transform: scale(0.82) translateY(14px);
+  opacity: 0.55;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+  transition: transform 1s cubic-bezier(.16, 1, .3, 1),
+    opacity 1s cubic-bezier(.16, 1, .3, 1),
+    box-shadow 1s cubic-bezier(.16, 1, .3, 1);
+  will-change: transform, opacity, box-shadow;
+  position: relative;
+}
+
+.projects-swiper .swiper-slide-active.project-card {
+  transform: scale(1.04) translateY(0);
+  opacity: 1;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+}
+
+.projects-swiper .swiper-slide-prev.project-card,
+.projects-swiper .swiper-slide-next.project-card {
+  opacity: 0.64;
+  transform: scale(0.82) translateY(10px);
+}
+
+/* ── Inner layout ── */
+.project-card__inner {
+  position: relative;
+  z-index: 1;
+  padding: 1.8vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;
+}
+
+/* ── Header: title + tags row ── */
+.project-card__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.project-card__title {
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 2vw;
+  font-weight: 200;
+  font-style: italic;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── Tool tags (orange pills) ── */
+.project-card__tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FF4400;
+  color: #fff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.project-tag__icon {
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 769px) {
+  .section-title.expertise-title {
+    box-sizing: border-box;
+  }
+
+  .contact-container {
+    padding-left: 0;
+  }
+
+  .project-card__header {
+    gap: 1.25vw;
+  }
+
+  .project-card,
+  .project-card__preview {
+    border-radius: 1.5vw;
+  }
+
+  .project-card__tags {
+    gap: 0.5vw;
+  }
+
+  .project-tag {
+    gap: 0.45vw;
+    font-size: 0.7vw;
+    padding: 0.4vw 0.8vw;
+  }
+
+  .project-tag__icon {
+    width: 1.1vw;
+    height: 1.1vw;
+  }
+}
+
+@media (min-width: 769px) and (max-aspect-ratio: 20 / 10) {
+  .expertise-container,
+  .contact-container {
+    width: 70vw;
+    max-width: 70vw;
+  }
+
+  .about-me-panel {
+    width: 74vw;
+    max-width: 74vw;
+  }
+
+  .about-me-image {
+    width: 30vw;
+  }
+
+  .about-me-content {
+    flex-basis: 30vw;
+    max-width: 30vw;
+  }
+
+  .about-me-text {
+    font-size: 0.85vw;
+  }
+
+  :root {
+    --card-gap: 2vw;
+  }
+
+  .expertise-grid {
+    width: 70vw;
+    grid-template-columns: repeat(5, 12vw);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-card {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .project-card {
+    width: 31vw;
+    height: 26vw;
+  }
+}
+
+/* ── Image preview container ── */
+.project-card__preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 500 / 200;
+  border-radius: 1.2vw;
+  transition: transform 0.7s cubic-bezier(.22, .8, .44, 1);
+  background: rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+}
+
+.projects-swiper .swiper-slide-active.project-card .project-card__preview {
+  transform: scale(1.015);
+}
+
+.projects-swiper .swiper-slide-active.project-card .project-card__img {
+  animation: none;
+}
+
+.projects-swiper .swiper-slide-active.project-card .project-card__btn {
+  box-shadow: 0 8px 24px rgba(255, 68, 0, 0.28);
+}
+
+.project-card__preview--pitstop {
+  background: #000000;
+}
+
+.project-card__preview--pitstop .project-card__img {
+  width: 70%;
+  height: 70%;
+  margin: auto;
+}
+
+.project-card__preview--coming-soon {
+  background: #000000;
+}
+
+.project-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.project-card__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.1vw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── "Bekijk Project" button (overlaid, bottom-right) ── */
+.project-card__btn {
+  position: absolute;
+  bottom: 0.8vw;
+  right: 0.8vw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45vw;
+  background: #FF4400;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.7vw;
+  font-weight: 500;
+  padding: 0.55vw 0.9vw;
+  border-radius: 9999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.project-card__btn:hover {
+  transform: scale(1.04);
+}
+
+.project-card__arrow {
+  width: 10px;
+  height: 10px;
+}
+
+/* ── Description ── */
+.project-card__desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.75vw;
+  font-weight: 300;
+  color: #D0D0D0;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Pagination ── */
+.projects-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+}
+
+.projects-swiper .swiper-pagination-bullet-active {
+  background: #FF4400;
+  opacity: 1;
+}
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2vw;
+  width: 80vw;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+
+.contact-title {
+  margin-top: 4vw;
+}
+
+.contact-title__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1vw;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1vw 1.6vw;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (min-width: 769px) and (max-aspect-ratio: 20 / 10) {
+  .contact-container {
+    width: 70vw;
+    max-width: 70vw;
+  }
+
+  .contact-card {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.contact-card__icon {
+  width: 2.5vw;
+  height: 2.5vw;
+  border-radius: 50%;
+  background: #FF4400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-card__icon img {
+  width: 1.3vw;
+  height: 1.3vw;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.contact-card__text {
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1vw;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.thank-you-bar {
+  position: absolute;
+  bottom: 3vw;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FF4400;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.8vw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 1vw 3vw;
+  border-radius: 9999px;
+  white-space: nowrap;
+  z-index: 15;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+}
+
+/* =========================================================
+   SECTIONS (shared)
+   ========================================================= */
+
+.section-title {
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 6.3vw;
+  font-weight: 200;
+  font-style: italic;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   BACKGROUNDS
+   ========================================================= */
+
+.backgrounds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.gradient-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: auto;
+}
+
+.jesko-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+}
+
+.jesko {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+}
+
+.jesko-rocks {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+}
+
+.jesko-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: 100vw;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+    SCREEN WARNING
+    ========================================================= */
+
+.screen-warning {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.screen-warning.is-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.screen-warning__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+  text-align: center;
+}
+
+.screen-warning__text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 2vw;
+  font-weight: 400;
+  color: #ffffff;
+  max-width: 80vw;
+  line-height: 1.5;
+}
+
+.screen-warning__btn {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.5vw;
+  font-weight: 500;
+  color: #ffffff;
+  background: #FF4400;
+  border: none;
+  border-radius: 9999px;
+  padding: 1vw 2.5vw;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.screen-warning__btn:hover {
+  background: #e63d00;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.menu-toggle {
+  position: fixed;
+  left: 28px;
+  top: calc(50% - 40px);
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.menu-toggle__icon {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transition: opacity 0.25s ease;
+}
+
+.menu-toggle:hover {
+  width: 14vw;
+  height: calc(50vh + 8px);
+}
+
+.menu-toggle:hover .menu-toggle__icon {
+  opacity: 0;
+}
+
+.menu-list {
+  position: fixed;
+  left: 40px;
+  top: 6vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.menu-toggle:hover .menu-list {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-link {
+  position: relative;
+  display: inline-block;
+  padding-left: 26px;
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: 2.1vw;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.menu-link:hover {
+  color: #ffffff;
+}
+
+.menu-link__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  will-change: opacity, transform;
+}
+
+.menu-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: #FF4400;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+
+.menu-link.is-active {
+  color: #FF4400;
+}
+
+.menu-link.is-active::before {
+  transform: translateY(-50%) scaleX(1);
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.brand {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  margin: 0;
+  font-family: 'PP Editorial New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: 1.5vw;
+  line-height: 1;
+  color: #000000;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
+.brand__last {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* =========================================================
+   STATUS WIDGET
+   ========================================================= */
+
+.status-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 100;
+  width: 210px;
+}
+
+.status-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 9px 16px;
+  color: #D0D0D0;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  user-select: none;
+  width: 100%;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #FF4400;
+  border-radius: 50%;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+/* =========================================================
+   PROGRESS RAIL
+   ========================================================= */
+
+.progress-rail {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  z-index: 100;
+  pointer-events: none;
+  user-select: none;
+}
+
+.progress-rail__line {
+  display: block;
+  height: 2px;
+  width: 18px;
+  border-radius: 999px;
+  background-color: rgba(150, 150, 150, 0.4);
+  will-change: width, background-color;
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+
+html,
+body,
+body * {
+  cursor: none;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #FF4400;
+  border: 1px solid #FF4400;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 10002;
+  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cursor-dot.is-hover {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  background: transparent;
+  border-color: #FF4400;
+}
+
+.cursor-dot.is-down {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #FF4400;
+  border-color: transparent;
+}
+
+@media (hover: none),
+(pointer: coarse) {
+
+  html,
+  body,
+  body * {
+    cursor: auto;
+  }
+
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* =========================================================
+    TRANSITION OVERLAY
+    ========================================================= */
+
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes scrollWheel {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+}

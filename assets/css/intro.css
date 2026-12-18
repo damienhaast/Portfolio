@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  cursor: none;
+  background: #000;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  opacity: 1;
+  user-select: none;
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro.is-fading {
+  opacity: 0;
+}
+
+.intro__wheel {
+  width: 9vw;
+  height: auto;
+  will-change: transform;
+}
+
+.intro__counter {
+  position: absolute;
+  left: 1.5vw;
+  bottom: 1.5vw;
+  color: #fff;
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-size: 6.5vw;
+  font-style: italic;
+  font-weight: 200;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.intro__mobile-warning {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.intro__mobile-warning.is-visible {
+  display: flex;
+}
+
+.intro__mobile-warning h1,
+.intro__mobile-warning p {
+  max-width: 340px;
+  margin: 0;
+}
+
+.intro__mobile-warning h1 {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-size: 7vw;
+  font-style: italic;
+  font-weight: 200;
+  line-height: 1.05;
+}
+
+.intro__mobile-warning p {
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body.is-mobile-blocked .intro__wheel,
+body.is-mobile-blocked .intro__counter {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boostbox — Damiën Haast</title>
+  <link rel="icon" type="image/svg+xml" href="svg/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/pitstop-racer.css?v=2" />
+  <link rel="stylesheet" href="assets/css/transitions.css" />
+  <!-- Page access is handled externally to keep this document markup-only. -->
+  <script src="assets/js/page-access.js" defer></script>
+</head>
+<body data-page="project">
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div id="fade-overlay" aria-hidden="true"></div>
+  <img class="gradient-bg" src="images/gradient.png" alt="" />
+  <div class="progress-rail" aria-hidden="true"></div>
+
+  <a class="back-link" id="back-link" href="index.html#projects" aria-label="Terug naar portfolio">
+    <img class="back-link__icon" src="svg/arrow-left.svg" alt="arrow" />
+    <span class="back-link__text">ga terug</span>
+  </a>
+
+  <section class="section section--hero">
+    <img class="rocks" src="images/rocks.png" alt="" />
+    <main>
+      <div class="badge">
+        <span class="badge__dot" aria-hidden="true"></span>
+        <span class="badge__text">CASE STUDY - MOBILE APP</span>
+      </div>
+      <h1 class="page-title">Boostbox</h1>
+      <p class="page-desc">Boostbox is een toegankelijke mobiele applicatie speciaal ontworpen voor jongeren tussen de 12 en 18 jaar die zich mentaal iets minder voelen. Door middel van laagdrempelige oefeningen, dagelijkse inzichten en een veilige omgeving helpt Boostbox jongeren om weer grip te krijgen op hun emoties en mentale welzijn.</p>
+    </main>
+
+    <div class="project-info">
+      <div class="project-info__col">
+        <p class="project-info__label">Jaar</p>
+        <p class="project-info__value">2026</p>
+      </div>
+      <div class="project-info__col">
+        <p class="project-info__label">Tools</p>
+        <div class="project-info__tools">
+          <span class="tool-pill">
+            <img class="tool-pill__icon" src="svg/figma.svg" alt="" />
+            <span class="tool-pill__text">Figma</span>
+          </span>
+          <span class="tool-pill">
+            <img class="tool-pill__icon" src="svg/blender.svg" alt="" />
+            <span class="tool-pill__text">Blender</span>
+          </span>
+        </div>
+      </div>
+      <div class="project-info__col">
+        <p class="project-info__label">Rol</p>
+        <p class="project-info__value">UI/UX designer</p>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <svg class="scroll-indicator__mouse" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="22" height="34" rx="11" stroke="currentColor" stroke-width="2"/>
+        <rect class="scroll-indicator__wheel" x="9" y="6" width="6" height="8" rx="3" fill="currentColor"/>
+      </svg>
+      <span class="scroll-indicator__text">scroll down</span>
+    </div>
+  </section>
+
+  <section class="section section--video">
+    <div class="project-video boostbox-carousel" aria-label="Boostbox afbeeldingen">
+      <div class="project-video__frame boostbox-carousel__frame">
+        <div class="boostbox-carousel__slides">
+          <div class="boostbox-carousel__slide is-active" data-slide="0">
+            <img src="images/boostbox/mockup-1.png" alt="Boostbox mockup 1" />
+            <button class="boostbox-carousel__expand" type="button" aria-label="Vergroot afbeelding 1"><img src="svg/expand.svg" alt="" /> Vergroot</button>
+          </div>
+          <div class="boostbox-carousel__slide" data-slide="1">
+            <img src="images/boostbox/mockup-2.png" alt="Boostbox mockup 2" />
+            <button class="boostbox-carousel__expand" type="button" aria-label="Vergroot afbeelding 2"><img src="svg/expand.svg" alt="" /> Vergroot</button>
+          </div>
+          <div class="boostbox-carousel__slide" data-slide="2">
+            <img src="images/boostbox/mockup-3.png" alt="Boostbox mockup 3" />
+            <button class="boostbox-carousel__expand" type="button" aria-label="Vergroot afbeelding 3"><img src="svg/expand.svg" alt="" /> Vergroot</button>
+          </div>
+          <div class="boostbox-carousel__slide" data-slide="3">
+            <img src="images/boostbox/mockup-4.png" alt="Boostbox mockup 4" />
+            <button class="boostbox-carousel__expand" type="button" aria-label="Vergroot afbeelding 4"><img src="svg/expand.svg" alt="" /> Vergroot</button>
+          </div>
+        </div>
+        <button class="boostbox-carousel__arrow boostbox-carousel__arrow--prev" type="button" aria-label="Vorige afbeelding"></button>
+        <button class="boostbox-carousel__arrow boostbox-carousel__arrow--next" type="button" aria-label="Volgende afbeelding"></button>
+      </div>
+      <div class="boostbox-carousel__dots" aria-label="Kies afbeelding">
+        <button class="boostbox-carousel__dot is-active" type="button" aria-label="Toon afbeelding 1" aria-current="true"></button>
+        <button class="boostbox-carousel__dot" type="button" aria-label="Toon afbeelding 2"></button>
+        <button class="boostbox-carousel__dot" type="button" aria-label="Toon afbeelding 3"></button>
+        <button class="boostbox-carousel__dot" type="button" aria-label="Toon afbeelding 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="boostbox-lightbox" role="dialog" aria-modal="true" aria-label="Vergrote Boostbox-afbeelding" aria-hidden="true">
+    <button class="boostbox-lightbox__arrow boostbox-lightbox__arrow--prev" type="button" aria-label="Vorige vergrote afbeelding"></button>
+    <button class="boostbox-lightbox__close" type="button" aria-label="Sluit vergrote afbeelding"></button>
+    <img class="boostbox-lightbox__image" src="" alt="" />
+    <button class="boostbox-lightbox__arrow boostbox-lightbox__arrow--next" type="button" aria-label="Volgende vergrote afbeelding"></button>
+  </div>
+
+  <section class="section section--idea">
+    <div class="idea">
+      <div class="idea__heading">
+        <p class="idea__eyebrow">HET PROJECT</p>
+        <h2 class="idea__title">Hoe ontwerp je een veilige plek die echt aansluit bij de leefwereld van 12- tot 18-jarigen?</h2>
+      </div>
+      <div class="idea__body">
+        <p>Toen de uitdaging ontstond om een digitale oplossing te ontwerpen voor mentale gezondheid onder de jeugd, werd al snel duidelijk dat traditionele hulpverlening vaak als een te grote drempel wordt ervaren. Jongeren tussen de 12 en 18 jaar zoeken een veilige, eigen plek die aanvoelt als hun dagelijkse apps, zonder dat er direct een zwaar stempel op wordt gedrukt. De ambitie was om een positieve en ondersteunende 'boost' te bieden in een omgeving die intuïtief en aantrekkelijk is.</p>
+        <p>Boostbox biedt hapklare tools, mood-tracking en interactieve oefeningen die jongeren helpen hun gedachten te ordenen op hun eigen tempo. De combinatie van speelse visuele elementen, doordachte UX-patronen en een empathische benadering zorgt voor het perfecte ritme: binnen enkele seconden begrijpen jongeren hoe de app werkt en vinden ze de ondersteuning die ze op dat moment nodig hebben.</p>
+      </div>
+    </div>
+
+    <div class="project-marquee" aria-hidden="true">
+      <div class="project-marquee__track">
+        <span>Positieve Boost</span><span class="project-marquee__star">✦</span>
+        <span>Emotiecheck</span><span class="project-marquee__star">✦</span>
+        <span>Veilige Plek</span><span class="project-marquee__star">✦</span>
+        <span>Dagelijkse Boost</span><span class="project-marquee__star">✦</span>
+        <span>Zelfinzicht</span><span class="project-marquee__star">✦</span>
+        <span>Positieve Boost</span><span class="project-marquee__star">✦</span>
+        <span>Emotiecheck</span><span class="project-marquee__star">✦</span>
+        <span>Veilige Plek</span><span class="project-marquee__star">✦</span>
+        <span>Dagelijkse Boost</span><span class="project-marquee__star">✦</span>
+        <span>Zelfinzicht</span><span class="project-marquee__star">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--proces section--boostbox-process">
+    <div class="project-proces">
+      <div class="project-proces__inner">
+        <!-- Sticky tracker -->
+        <aside class="proces-track" aria-hidden="true">
+          <span class="proces-track__label">Proces</span>
+          <ul class="proces-track__list">
+            <li class="proces-track__item is-active" data-phase="phase-1"><span class="proces-track__dot"></span>Homescherm</li>
+            <li class="proces-track__item" data-phase="phase-2"><span class="proces-track__dot"></span>Oefeningen</li>
+            <li class="proces-track__item" data-phase="phase-3"><span class="proces-track__dot"></span>Powerpack</li>
+            <li class="proces-track__item" data-phase="phase-4"><span class="proces-track__dot"></span>Dashboard</li>
+            <li class="proces-track__item" data-phase="phase-5"><span class="proces-track__dot"></span>Blob</li>
+          </ul>
+        </aside>
+
+        <!-- Process content -->
+        <div class="proces-steps">
+          <div class="proces-step proces-step--boostbox-intro" id="phase-1">
+            <span class="proces-step__index">01</span>
+            <h3 class="proces-step__title">Homescherm</h3>
+            <p class="proces-step__text">Het centrale startpunt van de app. Hier krijgt de gebruiker direct een duidelijk overzicht van de dagelijkse voortgang, aanbevolen onderdelen en een snelle toegang tot alle functionaliteiten binnen Boostbox.</p>
+            <div class="boostbox-exercises" aria-label="Boostbox homeschermen">
+              <button class="boostbox-exercise boostbox-home" type="button" aria-label="Vergroot homescherm 1">
+                <img src="images/boostbox/home-1.png" alt="Boostbox homescherm 1" />
+              </button>
+              <button class="boostbox-exercise boostbox-home" type="button" aria-label="Vergroot homescherm 2">
+                <img src="images/boostbox/home-2.png" alt="Boostbox homescherm 2" />
+              </button>
+              <button class="boostbox-exercise boostbox-home" type="button" aria-label="Vergroot homescherm 3">
+                <img src="images/boostbox/home-3.png" alt="Boostbox homescherm 3" />
+              </button>
+              <button class="boostbox-exercise boostbox-home" type="button" aria-label="Vergroot homescherm 4">
+                <img src="images/boostbox/home-4.png" alt="Boostbox homescherm 4" />
+              </button>
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-2">
+            <span class="proces-step__index">02</span>
+            <h3 class="proces-step__title">Oefeningen</h3>
+            <p class="proces-step__text">Een veelzijdig aanbod om actief aan de slag te gaan en te leren. Het platform biedt niet alleen luisterfragmenten en doe-oefeningen, maar ook keuzehulp-oefeningen om de juiste opdrachten te vinden, interactie met blobs, en inspirerende video's om nieuwe vaardigheden te ontwikkelen.</p>
+            <div class="boostbox-exercises" aria-label="Boostbox oefeningen">
+              <button class="boostbox-exercise" type="button" aria-label="Vergroot oefening 1">
+                <img src="images/boostbox/oefening-1.png" alt="Boostbox oefening 1" />
+              </button>
+              <button class="boostbox-exercise" type="button" aria-label="Vergroot oefening 2">
+                <img src="images/boostbox/oefening-2.png" alt="Boostbox oefening 2" />
+              </button>
+              <button class="boostbox-exercise" type="button" aria-label="Vergroot oefening 3">
+                <img src="images/boostbox/oefening-3.png" alt="Boostbox oefening 3" />
+              </button>
+              <button class="boostbox-exercise" type="button" aria-label="Vergroot oefening 4">
+                <img src="images/boostbox/oefening-4.png" alt="Boostbox oefening 4" />
+              </button>
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-3">
+            <span class="proces-step__index">03</span>
+            <h3 class="proces-step__title">Powerpack</h3>
+            <p class="proces-step__text">De plek waar gebruikers volledige controle krijgen over hun eigen voortgang. Met het Powerpack stellen ze zelf een gepersonaliseerde routine samen door hun favoriete oefeningen en activiteiten te combineren.</p>
+            <div class="boostbox-exercises" aria-label="Boostbox Powerpack">
+              <button class="boostbox-exercise boostbox-powerpack" type="button" aria-label="Vergroot Powerpack afbeelding 1">
+                <img src="images/boostbox/pp-1.png" alt="Boostbox Powerpack 1" />
+              </button>
+              <button class="boostbox-exercise boostbox-powerpack" type="button" aria-label="Vergroot Powerpack afbeelding 2">
+                <img src="images/boostbox/pp-2.png" alt="Boostbox Powerpack 2" />
+              </button>
+              <button class="boostbox-exercise boostbox-powerpack" type="button" aria-label="Vergroot Powerpack afbeelding 3">
+                <img src="images/boostbox/pp-3.png" alt="Boostbox Powerpack 3" />
+              </button>
+              <button class="boostbox-exercise boostbox-powerpack" type="button" aria-label="Vergroot Powerpack afbeelding 4">
+                <img src="images/boostbox/pp-4.png" alt="Boostbox Powerpack 4" />
+              </button>
+            </div>
+          </div>
+
+          <div class="proces-step" id="phase-4">
+            <span class="proces-step__index">04</span>
+            <h3 class="proces-step__title">Dashboard</h3>
+            <p class="proces-step__text">Het persoonlijke overzicht waarin welzijn en status centraal staan. Hier heeft de gebruiker direct inzicht in de energiestatus (batterij), slaapgegevens en de huidige status van de Boostbuddy.</p>
+            <div class="boostbox-exercises" aria-label="Boostbox Dashboard">
+              <button class="boostbox-exercise boostbox-dashboard" type="button" aria-label="Vergroot Dashboard afbeelding 1">
+                <img src="images/boostbox/db-1.png" alt="Boostbox Dashboard 1" />
+              </button>
+              <button class="boostbox-exercise boostbox-dashboard" type="button" aria-label="Vergroot Dashboard afbeelding 2">
+                <img src="images/boostbox/db-2.png" alt="Boostbox Dashboard 2" />
+              </button>
+              <button class="boostbox-exercise boostbox-dashboard" type="button" aria-label="Vergroot Dashboard afbeelding 3">
+                <img src="images/boostbox/db-3.png" alt="Boostbox Dashboard 3" />
+              </button>
+              <button class="boostbox-exercise boostbox-dashboard" type="button" aria-label="Vergroot Dashboard afbeelding 4">
+                <img src="images/boostbox/db-4.png" alt="Boostbox Dashboard 4" />
+              </button>
+            </div>
+          </div>
+
+          <div class="proces-step proces-step--blob" id="phase-5">
+            <span class="proces-step__index">05</span>
+            <h3 class="proces-step__title">Blob</h3>
+            <p class="proces-step__text">De unieke, interactieve companion van Boostbox. Blob reageert dynamisch op de activiteit en status van de gebruiker, geeft speelse feedback en biedt een ondersteunende ervaring gedurende de dag. Er zijn verschillende accessoires voor Blob beschikbaar, zodat gebruikers hun companion een eigen uitstraling kunnen geven.</p>
+            <div class="boostbox-blob">
+              <img src="images/boostbox/blob.png" alt="Blob, de interactieve Boostbox-companion" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- External libraries -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/pitstop-racer.js"></script>
+  <script type="module" src="assets/js/page-transition.js"></script>
+</body>
+</html>
